@@ -1,0 +1,26 @@
+{
+  "name": "ar-laser-tag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "dev": "npm run sync-assets && npm run build -w @ar-laser-tag/shared && concurrently -n SERVER,CLIENT -c cyan,magenta \"npm run dev -w @ar-laser-tag/server\" \"npm run dev -w @ar-laser-tag/client\"",
+    "dev:https": "npm run sync-assets && npm run build -w @ar-laser-tag/shared && concurrently -n SERVER,CLIENT -c cyan,magenta \"npm run dev -w @ar-laser-tag/server\" \"npm run dev:https -w @ar-laser-tag/client\"",
+    "build": "npm run sync-assets && npm run build -w @ar-laser-tag/shared && npm run build -w @ar-laser-tag/client && npm run build -w @ar-laser-tag/server",
+    "typecheck": "npm run build -w @ar-laser-tag/shared && npm run typecheck -w @ar-laser-tag/shared && npm run typecheck -w @ar-laser-tag/server && npm run typecheck -w @ar-laser-tag/client",
+    "test": "npm run build -w @ar-laser-tag/shared && npm run test -w @ar-laser-tag/server",
+    "start": "npm run start -w @ar-laser-tag/server",
+    "share": "node scripts/share-tunnel.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "qrcode": "^1.5.4",
+    "typescript": "^5.9.3"
+  }
+}

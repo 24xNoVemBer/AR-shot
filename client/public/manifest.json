@@ -1,0 +1,20 @@
+{
+  "name": "AR Laser Tag",
+  "short_name": "AR Tag",
+  "description": "Mobile WebAR Multiplayer Laser Tag FPS",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050b14",
+  "theme_color": "#00f0ff",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
